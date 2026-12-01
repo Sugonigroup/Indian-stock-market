@@ -73,6 +73,5 @@ def test_market_data_surface_has_no_mutation_methods():
     }
     assert public_methods == {
         "get_quote", "get_ohlc", "get_intraday_history", "get_daily_history",
-        "get_option_chain",
     }
     assert not {"place_order", "modify_order", "cancel_order"}.intersection(public_methods)
