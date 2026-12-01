@@ -25,7 +25,13 @@ Generate a 256-bit vault key:
 tradeforge vault-keygen
 ```
 
-Copy the generated base64 value into `TRADEFORGE_VAULT_KEY_B64` in your local, ignored `.env` file. Set `DHAN_CLIENT_ID` to your Dhan client ID. Generate a separate long random admin API key and set `TRADEFORGE_ADMIN_API_KEY`. Never commit the populated `.env` file or paste credentials into GitHub issues, PRs or chat.
+Copy the generated base64 value into `TRADEFORGE_VAULT_KEY_B64` in your local, ignored `.env` file. Generate the separate admin API key:
+
+```bash
+tradeforge admin-keygen
+```
+
+Set its output as `TRADEFORGE_ADMIN_API_KEY`. Set `DHAN_CLIENT_ID` to your Dhan client ID. Never commit the populated `.env` file or paste credentials into GitHub issues, PRs or chat.
 
 Provision the access token with hidden terminal input:
 
@@ -41,7 +47,7 @@ Validate the token:
 tradeforge dhan validate
 ```
 
-This performs only `GET https://api.dhan.co/v2/profile`. It does not place, modify or cancel orders.
+This performs only `GET https://api.dhan.co/v2/profile`. It does not place, modify or cancel orders. Dhan's manually generated individual access token is documented as valid for 24 hours; renew it through the official Dhan Web workflow and replace it locally when required.
 
 ## Run the API
 
