@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import pytest
 
 from app.brokers.dhan.instruments import parse_dhan_instrument_master
@@ -14,7 +16,7 @@ def test_parses_synthetic_instrument_master_and_hashes_source():
     master = parse_dhan_instrument_master(csv_data.encode())
     assert master.row_count == 1
     assert master.instruments[0].security_id == "11536"
-    assert master.instruments[0].tick_size == 0.05
+    assert master.instruments[0].tick_size == Decimal("0.05")
     assert len(master.sha256) == 64
 
 
