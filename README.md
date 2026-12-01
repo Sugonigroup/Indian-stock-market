@@ -6,13 +6,17 @@ Personal-first Indian-market trading operating system, designed to evolve into a
 
 The initial release focuses on a private owner-operated environment with Dhan as the first broker connector. The first broker integration is **read-only**: authentication, market-data ingestion and portfolio/order-state reads only. Order placement, modification and cancellation are explicitly out of scope for this integration milestone.
 
-## Product decisions
+## Architecture and implementation
 
-The product scope and governance baseline are recorded in [the Master Architecture Specification](docs/architecture/MASTER_ARCHITECTURE_SPECIFICATION.md). The first implementation workstream is the [Dhan read-only connector](docs/integrations/DHAN_READ_ONLY_CONNECTOR.md).
+- [Master Architecture Specification](docs/architecture/MASTER_ARCHITECTURE_SPECIFICATION.md)
+- [Dhan Read-Only Connector Specification](docs/integrations/DHAN_READ_ONLY_CONNECTOR.md)
+- [Initial Engineering Backlog](docs/implementation/INITIAL_ENGINEERING_BACKLOG.md)
+- [D0–D2 Implementation Notes](docs/implementation/D0_D2_IMPLEMENTATION_NOTES.md)
+- [Backend bootstrap and local setup](backend/README.md)
 
 ## Repository status
 
-This repository is at the documentation and foundation stage. Specifications are not evidence that application code, broker connectivity, tests or live trading have already been implemented.
+The repository now contains the first Python/FastAPI backend bootstrap, encrypted local credential vault, Dhan profile-validation client, synthetic tests and CI workflow. This is not yet a complete broker integration: market-data WebSocket, historical data, instruments and portfolio synchronization remain future tasks. A passing CI run is required before calling the bootstrap validated. A live Dhan profile check requires the owner to provision a token locally.
 
 ## Safety boundary
 
@@ -36,6 +40,7 @@ This repository is at the documentation and foundation stage. Specifications are
 ## Official integration references
 
 - [DhanHQ API v2 documentation](https://dhanhq.co/docs/v2/)
+- [DhanHQ authentication](https://dhanhq.co/docs/v2/authentication/)
 - [DhanHQ API release notes](https://dhanhq.co/docs/v2/releases/)
 - [DhanHQ market feed](https://dhanhq.co/docs/v2/marketfeed/)
 - [DhanHQ historical data](https://dhanhq.co/docs/v2/historical-data/)
