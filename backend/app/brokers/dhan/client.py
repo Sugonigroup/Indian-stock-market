@@ -76,7 +76,8 @@ class DhanReadOnlyClient:
             payload = response.json()
             profile = DhanProfile.model_validate(payload)
         except Exception as exc:
-            raise DhanProtocolError("Dhan profile response did not match the expected schema") from exc
+            message = "Dhan profile response did not match the expected schema"
+            raise DhanProtocolError(message) from exc
 
         if profile.dhan_client_id != self._client_id:
             raise DhanProtocolError("Dhan profile identity does not match configured client")
