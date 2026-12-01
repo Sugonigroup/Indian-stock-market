@@ -16,7 +16,7 @@ The initial release focuses on a private owner-operated environment with Dhan as
 
 ## Repository status
 
-The repository now contains the first Python/FastAPI backend bootstrap, encrypted local credential vault, Dhan profile-validation client, synthetic tests and CI workflow. This is not yet a complete broker integration: market-data WebSocket, historical data, instruments and portfolio synchronization remain future tasks. A passing CI run is required before calling the bootstrap validated. A live Dhan profile check requires the owner to provision a token locally.
+The repository now contains the first Python/FastAPI backend bootstrap, encrypted local credential vault, Dhan profile-validation client, synthetic tests and CI workflow. Ruff lint and pytest are passing on the current implementation branch. This is not yet a complete broker integration: market-data WebSocket, historical data, instruments and portfolio synchronization remain future tasks. A live Dhan profile check still requires the owner to provision a token locally.
 
 ## Safety boundary
 
