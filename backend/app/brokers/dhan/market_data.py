@@ -213,7 +213,3 @@ class DhanMarketDataClient:
             "toDate": request.to_date.isoformat(),
         })
 
-    async def get_option_chain(self, *args: Any, **kwargs: Any) -> None:
-        raise NotImplementedError(
-            "Option-chain endpoint contract is not yet frozen for this connector version"
-        )
