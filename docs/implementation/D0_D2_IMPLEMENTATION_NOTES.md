@@ -1,7 +1,7 @@
 # D0–D2 Implementation Notes
 
 **Branch:** `feat/tradeforge-master-architecture-dhan-readonly`  
-**Status:** Bootstrap implementation committed; CI verification in progress  
+**Status:** Implemented; CI verification is tracked in GitHub Actions  
 **Scope:** Backend foundation, encrypted credential vault and Dhan profile validation only.
 
 ## Implemented
@@ -21,7 +21,7 @@
 - Atomic file replacement and POSIX directory/file permissions (0700/0600).
 - Master key supplied out-of-band via environment/secret manager; never stored beside ciphertext.
 - Owner-only CLI token provisioning with hidden input and confirmation.
-- Admin API key protection for the profile validation route.
+- Separate admin API key generation and API gate for profile validation.
 - No HTTP endpoint accepts or returns the Dhan token.
 
 ### D2 — Dhan profile validation
@@ -40,7 +40,7 @@
 3. Copy `.env.example` to local `.env`.
 4. Run `tradeforge vault-keygen`; store the output in a local secret manager and set `TRADEFORGE_VAULT_KEY_B64`.
 5. Set `DHAN_CLIENT_ID`.
-6. Generate a separate long random `TRADEFORGE_ADMIN_API_KEY`.
+6. Run `tradeforge admin-keygen`; set its output as `TRADEFORGE_ADMIN_API_KEY`.
 7. Run `tradeforge dhan set-token` and paste the token only into the hidden terminal prompt.
 8. Run `tradeforge dhan validate`.
 9. Start the API bound to loopback; use the admin header only from trusted local tooling or a TLS-protected gateway.
@@ -61,6 +61,7 @@ Dhan's current individual-user docs state that a manually generated access token
 
 - CI workflow: `.github/workflows/backend-ci.yml`.
 - Tests: `backend/tests/`.
+- Tests use synthetic tokens and mocked Dhan responses only.
 - No live Dhan credentials were used in automated tests.
-- A successful CI run is required before marking this milestone accepted.
+- A passing CI run validates lint and automated tests; it does not validate a live Dhan account.
 - A live profile validation requires the owner to provision their own token locally; do not request or transmit it in chat or GitHub.
