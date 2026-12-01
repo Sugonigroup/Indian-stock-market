@@ -1,0 +1,24 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      TRADEFORGE_VAULT_PATH: /var/lib/tradeforge/secrets.enc.json
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - tradeforge_secrets:/var/lib/tradeforge
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  tradeforge_secrets:
