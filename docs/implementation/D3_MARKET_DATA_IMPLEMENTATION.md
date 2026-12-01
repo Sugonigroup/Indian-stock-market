@@ -12,6 +12,7 @@
 - Segment/security-ID validation, duplicate rejection, request batch cap and historical date-range guard.
 - Response-size guard, sanitized transport/auth/rate-limit/protocol failures.
 - Owner-supplied official instrument-master CSV parser with source SHA-256, required-column checks, duplicate identity detection, decimal preservation and no automatic URL fetch.
+- Typed quote/candle normalizers preserve decimal precision, provider timestamps, receive timestamps and stale/unknown-time quality flags.
 - Synthetic contract tests only. No actual Dhan token or personal account data in tests.
 
 ## Endpoint contract references
@@ -29,7 +30,7 @@ Dhan documents market quote and OHLC as POST read operations and historical char
 2. Instrument master is imported from an operator-downloaded official Dhan CSV. Automatic download, schema-version mapping and publication to persistent storage are not implemented yet. Column names can vary by master version; validate against the exact downloaded file before activation.
 3. Option-chain API is intentionally not implemented until the current exact request/response contract and entitlement behavior are frozen. Calling the method returns NotImplementedError.
 4. No WebSocket feed, binary packet parser, persistence, time-series database, scheduling, retry/backoff, rate limiter or circuit breaker in this phase.
-5. Market quote response is returned as provider JSON after bounded-size and top-level shape checks; full typed normalization and timestamp/freshness model are the next D3 sub-phase.
+5. API quote/history routes currently return provider JSON; typed normalizers are available as a domain layer but are not yet wired into those routes or a persisted read model.
 6. No live account test has been run. Tests use mocked HTTP and synthetic CSV fixtures.
 
 ## Operator safety
@@ -40,7 +41,7 @@ Never paste a Dhan token into ChatGPT, GitHub issues, commits, fixtures or logs.
 
 - Current v2 endpoint contracts and entitlement/rate-limit buckets verified against official docs.
 - Instrument master schema/version mapping validated on a local official file.
-- Typed normalized quote/OHLC/history models with source and receive timestamps.
+- Wire typed quote/OHLC/history normalizers into API read models and verify provider timestamp fields against live contract fixtures.
 - Persistent market-data storage and idempotent ingestion.
 - Contract tests for valid, malformed, stale and provider-error responses.
 - Explicitly read-only operation registry and CI guard that rejects broker mutation methods.
