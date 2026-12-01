@@ -1,31 +1,35 @@
 # TradeForge AI — Initial Engineering Backlog
 
-## Milestone D0 — Documentation and contract freeze
-- [ ] Inspect and confirm repository runtime/tooling before selecting dependencies.
-- [ ] Capture current Dhan authentication, profile, market-feed, historical-data, instrument-master and account-read contracts from official docs.
-- [ ] Record the current Dhan API/data entitlements available on the owner's account.
-- [ ] Capture current rate-limit and WebSocket subscription limits with source URL and review date.
-- [ ] Create sanitized contract fixtures and endpoint-level capability matrix.
+## Milestone D0 — Repository and engineering baseline
+- [x] Inspect repository and establish Python 3.12 backend foundation.
+- [x] Add FastAPI entry point, configuration model and health endpoints.
+- [x] Add dependency manifest, environment template and secret/local-data ignore rules.
+- [x] Add backend CI workflow with lint and test stages.
+- [x] Add Dockerfile and loopback-bound Compose deployment.
+- [ ] Complete Dhan endpoint contract capture for all future read families (market data, history, instruments, portfolio).
 
-## Milestone D1 — Read-only connector foundation
-- [ ] Define broker read-port interface and typed provider-neutral models.
-- [ ] Implement Dhan adapter with closed operation registry.
-- [ ] Implement fixed-host HTTP client, TLS validation, timeout, retries, circuit breaker and rate limiter.
-- [ ] Implement secret-vault interface and non-production local secret provider.
-- [ ] Add tests proving prohibited broker mutation operations cannot be invoked.
+## Milestone D1 — Read-only connector and secret foundation
+- [x] Define a narrow Dhan read-only client with profile-only operation surface.
+- [x] Add encrypted local token vault using AES-256-GCM.
+- [x] Add owner CLI token provisioning with hidden input.
+- [x] Add separate admin API key gate for the profile validation endpoint.
+- [x] Add synthetic vault and Dhan profile tests.
+- [ ] Add managed KMS/HSM vault integration and key rotation before production/SaaS.
+- [ ] Expand closed read-operation registry only as each official endpoint contract is verified.
 
-## Milestone D2 — Authentication and profile health
-- [ ] Implement owner-only token provisioning endpoint and encrypted vault write.
-- [ ] Implement connector-only secret retrieval.
-- [ ] Implement Dhan profile validation.
-- [ ] Implement sanitized token status, expiry metadata, audit and notifications.
-- [ ] Test redaction against application logs, traces and exception messages.
+## Milestone D2 — Dhan authentication and profile health
+- [x] Implement token loading from encrypted vault.
+- [x] Implement official profile GET request and response validation.
+- [x] Verify returned Dhan client ID matches configured account.
+- [x] Sanitize status output and connector errors.
+- [x] Add CLI and owner-only API profile validation.
+- [ ] Run owner-initiated profile validation against the actual Dhan account after local provisioning.
 
 ## Milestone D3 — Market-data REST reads
-- [ ] Implement instrument master ingestion from confirmed official source.
-- [ ] Implement quote/OHLC reads where entitled.
-- [ ] Implement historical intraday/daily reads where entitled.
-- [ ] Implement option-chain and depth reads only after entitlement/schema verification.
+- [ ] Instrument master adapter.
+- [ ] Quote/OHLC reads where entitled.
+- [ ] Historical intraday/daily reads where entitled.
+- [ ] Option-chain and depth reads only after entitlement/schema verification.
 - [ ] Normalize timestamps, prices, segment codes and quality flags.
 - [ ] Add fixture-based contract and malformed-response tests.
 
