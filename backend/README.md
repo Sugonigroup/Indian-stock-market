@@ -49,7 +49,26 @@ tradeforge dhan validate
 
 This performs only `GET https://api.dhan.co/v2/profile`. It does not place, modify or cancel orders. Dhan's manually generated individual access token is documented as valid for 24 hours; renew it through the official Dhan Web workflow and replace it locally when required.
 
-## Run the API
+## Docker Compose setup
+
+Compose uses a named volume for the encrypted vault, so run the provisioning commands inside the same service image/volume:
+
+```bash
+docker compose build
+docker compose run --rm api tradeforge vault-keygen
+```
+
+Store the generated key in your local ignored `.env` as `TRADEFORGE_VAULT_KEY_B64`. Also set `DHAN_CLIENT_ID` and generate/store `TRADEFORGE_ADMIN_API_KEY` using `tradeforge admin-keygen` (the command can be run in the same one-off container). Then provision the access token:
+
+```bash
+docker compose run --rm -it api tradeforge dhan set-token
+docker compose run --rm api tradeforge dhan validate
+docker compose up -d
+```
+
+The container runs as a non-root user. The named vault volume is mounted at `/var/lib/tradeforge`; its contents are not part of the image. The Docker build context excludes `.env`, local vault files and local development data.
+
+## Run the API locally
 
 ```bash
 uvicorn app.main:app --host 127.0.0.1 --port 8000
