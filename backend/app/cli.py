@@ -1,9 +1,10 @@
 import asyncio
 import getpass
-import os
 import secrets
+
 import typer
 
+from app.brokers.dhan.errors import DhanConnectorError
 from app.brokers.dhan.service import validate_dhan_profile
 from app.core.config import get_settings
 from app.core.secret_vault import EncryptedFileVault, VaultError
@@ -35,7 +36,7 @@ def dhan_set_token() -> None:
             raise typer.BadParameter("Token entries did not match")
         _vault().put_dhan_token(token)
         typer.echo("Dhan access token encrypted and stored. Token value was not displayed.")
-    except (VaultError, OSError) as exc:
+    except VaultError as exc:
         raise typer.BadParameter(str(exc)) from exc
 
 
@@ -55,7 +56,10 @@ def dhan_validate() -> None:
             )
         )
         typer.echo(result.model_dump_json(indent=2))
-    except (VaultError, Exception) as exc:
-        # Deliberately print only sanitized connector messages, never HTTP headers/body.
-        message = str(exc) if isinstance(exc, VaultError) else exc.__class__.__name__
-        raise typer.BadParameter(f"Dhan validation failed: {message}") from exc
+    except (VaultError, DhanConnectorError) as exc:
+        raise typer.BadParameter(f"Dhan validation failed: {exc}") from exc
+    except Exception as exc:
+        # Never print unexpected exception details that may contain request context.
+        raise typer.BadParameter(
+            f"Dhan validation failed: {exc.__class__.__name__}"
+        ) from exc
