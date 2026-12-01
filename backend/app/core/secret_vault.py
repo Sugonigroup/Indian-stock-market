@@ -27,7 +27,7 @@ class EncryptedFileVault:
             raise VaultError("Vault key is not configured")
         try:
             key = base64.b64decode(key_b64, validate=True)
-        except (ValueError, base64.binascii.Error) as exc:
+        except ValueError as exc:
             raise VaultError("Vault key must be valid base64") from exc
         if len(key) != 32:
             raise VaultError("Vault key must decode to exactly 32 bytes")
@@ -63,7 +63,6 @@ class EncryptedFileVault:
         except VaultError:
             raise
         except Exception as exc:
-            # Do not include payload, ciphertext, key or cryptographic exception text.
             raise VaultError("Vault authentication/decryption failed") from exc
 
     def delete_dhan_token(self) -> None:
