@@ -1,8 +1,8 @@
 # D0–D2 Implementation Notes
 
 **Branch:** `feat/tradeforge-master-architecture-dhan-readonly`  
-**Status:** <badge>CI lint and automated tests passing</badge>  
-**Verified commit:** `3ecf36989190ca904760f41dabf94a13c4a8ae60`  
+**Status:** CI lint and automated tests passing  
+**Verified code commit:** `3ecf36989190ca904760f41dabf94a13c4a8ae60`  
 **Scope:** Backend foundation, encrypted credential vault and Dhan profile validation only.
 
 ## Implemented
@@ -62,7 +62,7 @@ Dhan's current individual-user docs state that a manually generated access token
 ## Verification evidence
 
 - CI workflow: `.github/workflows/backend-ci.yml`.
-- Ruff lint and pytest both passed on the verified commit: [GitHub Actions run](https://github.com/Sugonigroup/Indian-stock-market/actions/runs/46594901545).
+- Ruff lint and pytest both passed on the verified code commit: [GitHub Actions run](https://github.com/Sugonigroup/Indian-stock-market/actions/runs/46594901545).
 - Tests: `backend/tests/`.
 - Tests use synthetic tokens and mocked Dhan responses only.
 - No live Dhan credentials were used in automated tests.
