@@ -9,8 +9,8 @@ COPY app ./app
 RUN pip install --no-cache-dir .
 
 RUN useradd --create-home --uid 10001 tradeforge \
-    && mkdir -p /app/.local \
-    && chown -R tradeforge:tradeforge /app
+    && mkdir -p /var/lib/tradeforge \
+    && chown -R tradeforge:tradeforge /app /var/lib/tradeforge
 USER tradeforge
 
 EXPOSE 8000
