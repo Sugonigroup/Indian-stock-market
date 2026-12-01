@@ -1,0 +1,87 @@
+# TradeForge AI Backend — Bootstrap (D0–D2)
+
+This is the first executable backend slice: FastAPI health endpoints, an encrypted local credential vault, and Dhan profile validation. It is deliberately not a trading or order-execution service.
+
+## Requirements
+
+- Python 3.12+
+- A Dhan individual account with DhanHQ API access
+- A Dhan access token generated through the official Dhan Web workflow
+- A local secret manager or protected environment for the vault encryption key and admin API key
+
+## Local setup
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+cp .env.example .env
+```
+
+Generate a 256-bit vault key:
+
+```bash
+tradeforge vault-keygen
+```
+
+Copy the generated base64 value into `TRADEFORGE_VAULT_KEY_B64` in your local, ignored `.env` file. Set `DHAN_CLIENT_ID` to your Dhan client ID. Generate a separate long random admin API key and set `TRADEFORGE_ADMIN_API_KEY`. Never commit the populated `.env` file or paste credentials into GitHub issues, PRs or chat.
+
+Provision the access token with hidden terminal input:
+
+```bash
+tradeforge dhan set-token
+```
+
+The command prompts twice without echoing the token and stores only AES-256-GCM ciphertext in the vault file. The encryption key is not stored beside the ciphertext.
+
+Validate the token:
+
+```bash
+tradeforge dhan validate
+```
+
+This performs only `GET https://api.dhan.co/v2/profile`. It does not place, modify or cancel orders.
+
+## Run the API
+
+```bash
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Health:
+
+```bash
+curl http://127.0.0.1:8000/health/live
+curl http://127.0.0.1:8000/health/ready
+```
+
+Owner-only Dhan profile check (the admin key is a separate local secret):
+
+```bash
+curl -H "X-TradeForge-Admin-Key: $TRADEFORGE_ADMIN_API_KEY" \
+  http://127.0.0.1:8000/api/v1/dhan/profile
+```
+
+The Compose file binds the API to loopback only. Do not expose this service directly to the internet. Place it behind a TLS gateway with access restrictions before remote access.
+
+## Tests and lint
+
+```bash
+make test
+make lint
+```
+
+Tests use fake Dhan responses and synthetic tokens only. No real broker token is required.
+
+## Security model and limitations
+
+- Token provisioning is CLI-only in this bootstrap; no HTTP token-upload endpoint exists.
+- AES-256-GCM encrypts the token at rest. File permissions are set to owner-only on POSIX.
+- The vault master key is supplied separately via environment/secret manager.
+- Only the Dhan connector code receives the token at runtime.
+- The Dhan client exposes one read-only method: profile validation.
+- Admin API access requires a separate secret key.
+- The local encrypted-file vault is a bootstrap implementation, not a substitute for managed KMS/HSM in a production/SaaS deployment.
+- MFA, persistent identity, database-backed audit, full rate limiting, market-data subscriptions and portfolio reads are subsequent milestones.
+- The API readiness endpoint explicitly reports that database integration is not yet configured.
