@@ -14,7 +14,9 @@ TOKEN = "fake-market-data-token"
 @respx.mock
 async def test_quote_uses_fixed_read_only_post_and_headers():
     route = respx.post("https://api.dhan.co/v2/marketfeed/quote").mock(
-        return_value=httpx.Response(200, json={"data": {"NSE_EQ": {"11536": {"last_price": 123.4}}}})
+        return_value=httpx.Response(
+            200, json={"data": {"NSE_EQ": {"11536": {"last_price": 123.4}}}}
+        )
     )
     client = DhanMarketDataClient(CLIENT_ID, TOKEN)
     result = await client.get_quote({"NSE_EQ": ["11536"]})
