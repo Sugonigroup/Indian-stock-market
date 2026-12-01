@@ -4,7 +4,6 @@ import httpx
 
 from app.brokers.dhan.errors import (
     DhanAuthenticationError,
-    DhanEntitlementError,
     DhanProtocolError,
     DhanUnavailableError,
 )
@@ -12,12 +11,7 @@ from app.brokers.dhan.models import DhanProfile
 
 
 class DhanReadOnlyClient:
-    """Intentionally narrow Dhan client.
-
-    This class exposes only the documented read-only profile check. Do not add
-    generic request(), arbitrary URL, order, modify, cancel or position-write
-    methods to this adapter.
-    """
+    """Intentionally narrow Dhan client exposing profile validation only."""
 
     def __init__(
         self,
@@ -29,10 +23,21 @@ class DhanReadOnlyClient:
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         parsed = urlparse(base_url)
-        if parsed.scheme != "https" or parsed.hostname != "api.dhan.co":
-            raise ValueError("Dhan API base URL must use the official HTTPS host")
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname != "api.dhan.co"
+            or parsed.path.rstrip("/") != "/v2"
+            or parsed.username is not None
+            or parsed.password is not None
+            or parsed.port is not None
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise ValueError("Dhan API base URL must be exactly the official HTTPS v2 endpoint")
         if not client_id or not access_token:
             raise ValueError("Dhan client ID and access token are required")
+        if timeout_seconds <= 0 or timeout_seconds > 60:
+            raise ValueError("Dhan timeout must be between 0 and 60 seconds")
         self._client_id = client_id
         self._access_token = access_token
         self._base_url = base_url.rstrip("/")
