@@ -8,6 +8,7 @@ from app.brokers.dhan.errors import DhanConnectorError
 from app.brokers.dhan.service import validate_dhan_profile
 from app.core.config import get_settings
 from app.core.secret_vault import EncryptedFileVault, VaultError
+from app.core.security import generate_admin_key
 
 app = typer.Typer(no_args_is_help=True, help="TradeForge AI secure owner CLI")
 dhan_app = typer.Typer(no_args_is_help=True, help="Dhan read-only connector commands")
@@ -24,6 +25,12 @@ def _vault() -> EncryptedFileVault:
 def vault_keygen() -> None:
     """Generate a new 256-bit vault key. Store it in your local secret manager."""
     typer.echo(EncryptedFileVault.generate_key())
+
+
+@app.command("admin-keygen")
+def admin_keygen() -> None:
+    """Generate the separate owner/admin API key."""
+    typer.echo(generate_admin_key())
 
 
 @dhan_app.command("set-token")
