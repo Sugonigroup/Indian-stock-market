@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.api import router
+from app.market_data_api import router as market_data_router
 from app.core.config import get_settings
 
 settings = get_settings()
@@ -12,6 +13,7 @@ app = FastAPI(
     redoc_url=None,
 )
 app.include_router(router)
+app.include_router(market_data_router, dependencies=[__import__('fastapi').Depends(__import__('app.core.security', fromlist=['require_admin']).require_admin)])
 
 
 @app.get("/health/live", include_in_schema=False)
