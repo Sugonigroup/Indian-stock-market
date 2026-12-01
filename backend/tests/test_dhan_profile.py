@@ -9,10 +9,10 @@ CLIENT_ID = "1100000001"
 TOKEN = "fake-dhan-token-for-tests-123456"
 PROFILE = {
     "dhanClientId": CLIENT_ID,
-    "tokenValidity": "2026-12-02 15:30:00",
-    "activeSegment": "E, D",
+    "tokenValidity": "30/03/2025 15:37",
+    "activeSegment": "Equity, Derivative, Currency, Commodity",
     "dataPlan": "Active",
-    "dataValidity": "2026-12-31",
+    "dataValidity": "2024-12-05 09:37:52.0",
     "ddpi": "Active",
     "mtf": "Inactive",
 }
@@ -56,3 +56,8 @@ async def test_profile_identity_mismatch_rejected():
     client = DhanReadOnlyClient(CLIENT_ID, TOKEN)
     with pytest.raises(DhanProtocolError, match="identity"):
         await client.get_profile()
+
+
+def test_non_official_api_host_is_rejected():
+    with pytest.raises(ValueError, match="official HTTPS"):
+        DhanReadOnlyClient(CLIENT_ID, TOKEN, base_url="https://example.com/v2")
