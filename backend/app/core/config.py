@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,9 +19,15 @@ class Settings(BaseSettings):
     vault_path: Path = Path("./.local/secrets.enc.json")
     vault_key_b64: SecretStr | None = None
     admin_api_key: SecretStr | None = None
-    dhan_client_id: str | None = None
-    dhan_api_base_url: str = "https://api.dhan.co/v2"
-    dhan_timeout_seconds: float = 10.0
+    dhan_client_id: str | None = Field(default=None, validation_alias="DHAN_CLIENT_ID")
+    dhan_api_base_url: str = Field(
+        default="https://api.dhan.co/v2",
+        validation_alias="DHAN_API_BASE_URL",
+    )
+    dhan_timeout_seconds: float = Field(
+        default=10.0,
+        validation_alias="DHAN_TIMEOUT_SECONDS",
+    )
 
 
 @lru_cache
