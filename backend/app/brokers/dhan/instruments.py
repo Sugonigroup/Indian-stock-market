@@ -5,7 +5,6 @@ import hashlib
 import io
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
-from typing import TextIO
 
 _REQUIRED_COLUMNS = {
     "SEM_EXM_EXCH_ID", "SEM_SEGMENT", "SEM_SMST_SECURITY_ID",
